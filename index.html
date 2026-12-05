@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Assistente</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { --bg:#0f172a; --fg:#f1f5f9; --muted:#94a3b8; --card:#1e293b; --acc:#38bdf8; --rec:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.45 system-ui, sans-serif;
+         min-height:100dvh; display:flex; flex-direction:column; padding:16px; gap:16px; }
+  #out { flex:1; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+  .bolla { background:var(--card); border-radius:14px; padding:12px 14px; white-space:pre-wrap; }
+  .tu { color:var(--muted); }
+  .scheda h3 { margin:0 0 8px; font-size:1.05em; }
+  .el { border-top:1px solid #334155; padding:8px 0; }
+  .el b { display:block; } .el small { color:var(--muted); }
+  a { color:var(--acc); }
+  .azione { display:block; width:100%; padding:14px; border:0; border-radius:12px; background:var(--acc); color:#04263a; font:inherit; font-weight:700; }
+  #mic { align-self:center; width:min(60vw,220px); aspect-ratio:1; border-radius:50%; border:0; background:var(--acc); color:#04263a;
+         font:700 1.1em system-ui; box-shadow:0 8px 30px #0006; }
+  #mic.on { background:var(--rec); color:#fff; animation:pulse 1.2s infinite; }
+  #mic.busy { opacity:.6; }
+  @keyframes pulse { 50% { transform:scale(1.05); } }
+  #stato { text-align:center; color:var(--muted); min-height:1.4em; }
+  #extra { text-align:center; font-size:.8em; } #extra button { background:none; border:0; color:var(--muted); text-decoration:underline; font:inherit; }
+  #imposta { background:var(--card); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  #imposta[hidden] { display:none; }
+  #chiave { width:100%; padding:12px; border-radius:10px; border:1px solid #334155; background:var(--bg); color:var(--fg); font:inherit; }
+</style>
+</head>
+<body>
+<form id="imposta" hidden>
+  <label for="chiave">Chiave API Anthropic (resta solo su questo telefono)</label>
+  <input id="chiave" type="password" autocomplete="off" placeholder="sk-ant-…">
+  <button class="azione" type="submit">Salva</button>
+  <button class="azione" type="button" id="cancella">Cancella la chiave salvata</button>
+</form>
+<div id="out"></div>
+<div id="stato"></div>
+<button id="mic">Tocca e parla</button>
+<div id="extra"><button id="nuova">Nuova conversazione</button> · <button id="apri">Chiave API</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
